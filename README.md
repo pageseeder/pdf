@@ -22,3 +22,21 @@ The build will prompt for a PDF file that should be in the /test/pdf folder.
 If ANT hangs, it may be necessary to add the following to the command-line -Djava.awt.headless=true
 
 Copyright (c) 1999-2012 Weborganic Pty Ltd - All Rights Reserved.
+
+Releasing
+---------
+
+The build uses Gradle 8 (Kotlin DSL) and [JReleaser](https://jreleaser.org) to publish to Maven Central
+via the Sonatype Central Portal. Update `version.txt`, then:
+
+```
+./gradlew clean publish     # stage artifacts in build/staging-deploy
+./gradlew jreleaserDeploy   # sign and deploy to Maven Central
+./gradlew jreleaserRelease  # create the GitHub release (optional)
+```
+
+JReleaser expects the following environment variables (or `~/.jreleaser/config.properties`):
+`JRELEASER_GPG_PASSPHRASE`, `JRELEASER_GPG_PUBLIC_KEY`, `JRELEASER_GPG_SECRET_KEY`,
+`JRELEASER_MAVENCENTRAL_USERNAME`, `JRELEASER_MAVENCENTRAL_PASSWORD` and `JRELEASER_GITHUB_TOKEN`.
+
+Use `./gradlew dependencyUpdates` to check for newer dependency versions.

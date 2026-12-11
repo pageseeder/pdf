@@ -18,3 +18,9 @@ hs_err_pid*
 /.idea/
 /pso-pdf-ant/test/export/working/
 /pso-pdf-ant/test/export/output/
+/doc/
+
+# Gradle
+/build/
+/*/build/
+!gradle/wrapper/gradle-wrapper.jar

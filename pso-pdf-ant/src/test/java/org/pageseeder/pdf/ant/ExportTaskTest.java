@@ -1,9 +1,9 @@
 package org.pageseeder.pdf.ant;
 
 import org.hamcrest.MatcherAssert;
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.pageseeder.pdf.utils.XML;
 
 import java.io.File;
@@ -24,7 +24,7 @@ public class ExportTaskTest {
   private static File CONFIGS     = new File("test/export/config");
   private static File FONTS       = new File("test/export/fonts");
 
-  @BeforeClass
+  @BeforeAll
   public static void init() {
     if (!WORKING.exists()) WORKING.mkdir();
     if (!DESTINATION.exists()) DESTINATION.mkdir();
@@ -51,8 +51,8 @@ public class ExportTaskTest {
     cfg.setPriority(1);
     task.execute();
 
-    Assert.assertTrue(output.exists());
-    Assert.assertTrue(fo.exists());
+    Assertions.assertTrue(output.exists());
+    Assertions.assertTrue(fo.exists());
 
     // compare FO
     String expected_cont = new String(Files.readAllBytes(expectedFo.toPath()), StandardCharsets.UTF_8);
@@ -63,7 +63,7 @@ public class ExportTaskTest {
     // normalize file locations
     expected_cont = expected_cont.replaceAll("file:/.*/pso-pdf-ant/", "");
     actual_cont = actual_cont.replaceAll("file:/.*/pso-pdf-ant/", "");
-    Assert.assertEquals(expected_cont, actual_cont);
+    Assertions.assertEquals(expected_cont, actual_cont);
   }
 
   @Test
@@ -84,8 +84,8 @@ public class ExportTaskTest {
     cfg.setPriority(1);
     task.execute();
 
-    Assert.assertTrue(output.exists());
-    Assert.assertTrue(fo.exists());
+    Assertions.assertTrue(output.exists());
+    Assertions.assertTrue(fo.exists());
 
     Map<String, String> ns = Collections.singletonMap("fo", "http://www.w3.org/1999/XSL/Format");
     String xml = new String(Files.readAllBytes(fo.toPath()), StandardCharsets.UTF_8);
@@ -184,8 +184,8 @@ public class ExportTaskTest {
     cfg.setPriority(1);
     task.execute();
 
-    Assert.assertTrue(output.exists());
-    Assert.assertTrue(fo.exists());
+    Assertions.assertTrue(output.exists());
+    Assertions.assertTrue(fo.exists());
 
     Map<String, String> ns = Collections.singletonMap("fo", "http://www.w3.org/1999/XSL/Format");
     String xml = new String(Files.readAllBytes(fo.toPath()), StandardCharsets.UTF_8);
@@ -237,8 +237,8 @@ public class ExportTaskTest {
     cfg.setPriority(1);
     task.execute();
 
-    Assert.assertTrue(output.exists());
-    Assert.assertTrue(fo.exists());
+    Assertions.assertTrue(output.exists());
+    Assertions.assertTrue(fo.exists());
 
     Map<String, String> ns = Collections.singletonMap("fo", "http://www.w3.org/1999/XSL/Format");
     String xml = new String(Files.readAllBytes(fo.toPath()), StandardCharsets.UTF_8);
@@ -269,8 +269,8 @@ public class ExportTaskTest {
     cfg.setPriority(1);
     task.execute();
 
-    Assert.assertTrue(output.exists());
-    Assert.assertTrue(fo.exists());
+    Assertions.assertTrue(output.exists());
+    Assertions.assertTrue(fo.exists());
 
     Map<String, String> ns = Collections.singletonMap("fo", "http://www.w3.org/1999/XSL/Format");
     String xml = new String(Files.readAllBytes(fo.toPath()), StandardCharsets.UTF_8);
@@ -308,8 +308,8 @@ public class ExportTaskTest {
     cfg.setPriority(1);
     task.execute();
 
-    Assert.assertTrue(output.exists());
-    Assert.assertTrue(fo.exists());
+    Assertions.assertTrue(output.exists());
+    Assertions.assertTrue(fo.exists());
 
     Map<String, String> ns = Collections.singletonMap("fo", "http://www.w3.org/1999/XSL/Format");
     String xml = new String(Files.readAllBytes(fo.toPath()), StandardCharsets.UTF_8);
@@ -390,7 +390,7 @@ public class ExportTaskTest {
 
   private File loadConfig(String path) {
     File config = new File(CONFIGS, path);
-    Assert.assertTrue(config.exists());
+    Assertions.assertTrue(config.exists());
     // validate using schema
     MatcherAssert.assertThat(config, XML.validates("pdf-export-config.xsd"));
     return config;
